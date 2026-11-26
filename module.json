@@ -1,0 +1,10 @@
+{
+  "id": "dev.finall.text",
+  "name": "大字看板",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "apiVersion": 2,
+  "description": "纯黑底大号粗体文案看板：设置页自定义文案与字体颜色，自适应换行尽可能撑满背屏。",
+  "author": "finall1008",
+  "capabilities": []
+}

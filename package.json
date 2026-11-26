@@ -1,0 +1,19 @@
+{
+  "name": "rear-card-text",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Xiaomi rear-screen bold large-text billboard module for RearCardBridge",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/renderer.test.mjs"
+  },
+  "devDependencies": {
+    "@babel/core": "8.0.7",
+    "@babel/plugin-transform-async-to-generator": "8.0.1",
+    "fflate": "0.8.3"
+  }
+}

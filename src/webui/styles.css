@@ -1,0 +1,346 @@
+:root {
+  color-scheme: light dark;
+  --page-bg: #f5f5f7;
+  --card-bg: #ffffff;
+  --text: #17181c;
+  --muted: #6b6f76;
+  --line: #e3e4e8;
+  --input-bg: #f2f3f5;
+  --primary: #2f6bff;
+  --primary-text: #ffffff;
+  --warn-bg: #fff5e6;
+  --warn-text: #8a5300;
+  --error-bg: #ffecec;
+  --error-text: #a01b1b;
+  --badge-bg: #eef4ff;
+  --badge-text: #1c4bb8;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-bg: #111214;
+    --card-bg: #1c1d20;
+    --text: #eceef2;
+    --muted: #9a9ea6;
+    --line: #2e3034;
+    --input-bg: #26282c;
+    --primary: #5b8bff;
+    --primary-text: #08111f;
+    --warn-bg: #33280f;
+    --warn-text: #f0c477;
+    --error-bg: #3a1d1d;
+    --error-text: #ff9d9d;
+    --badge-bg: #17233d;
+    --badge-text: #a8c3ff;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--page-bg);
+  color: var(--text);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 14px calc(28px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.page-head h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.page-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.card-head h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 12.5px;
+  margin: 8px 0 0;
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.badge, .mono-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+}
+
+.mono-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ---------- 背屏实时预览 ---------- */
+
+.device-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 912 / 596;
+  border-radius: 11.6% / 17.8%;
+  overflow: hidden;
+  background: #000000;
+  border: 1px solid var(--line);
+}
+
+.device-frame canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lens {
+  position: absolute;
+  left: 3.29%;
+  width: 26.32%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 38% 35%, #3a3f4a 0%, #14161c 55%, #05060a 78%, #2a2f3a 100%);
+  box-shadow: inset 0 0 0 4px #000, 0 0 0 2px rgba(255, 255, 255, 0.08);
+}
+
+.lens::after {
+  content: "";
+  position: absolute;
+  left: 36%;
+  top: 32%;
+  width: 16%;
+  height: 16%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(140, 180, 255, 0.5), rgba(20, 30, 60, 0.08) 70%);
+}
+
+.lens-top { top: 5.03%; }
+.lens-bottom { top: 54.87%; }
+
+/* ---------- 文案输入 ---------- */
+
+textarea {
+  width: 100%;
+  min-height: 108px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--input-bg);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+textarea:focus,
+input[type="text"]:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+/* ---------- 颜色选择 ---------- */
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.swatch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.swatch[aria-checked="true"] {
+  border-color: var(--primary);
+  background: var(--badge-bg);
+  font-weight: 600;
+}
+
+.swatch-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swatch[aria-checked="true"] .swatch-dot {
+  box-shadow: 0 0 0 2px var(--card-bg), 0 0 0 4px var(--primary);
+}
+
+.custom-color-row {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.custom-label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.custom-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+input[type="color"] {
+  width: 42px;
+  height: 36px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--input-bg);
+  cursor: pointer;
+}
+
+input[type="text"] {
+  width: 96px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--input-bg);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13.5px;
+}
+
+/* ---------- 按钮与提示 ---------- */
+
+.btn {
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 10px 16px;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-text);
+}
+
+.btn-ghost {
+  padding: 5px 10px;
+  font-size: 13px;
+  background: var(--input-bg);
+  color: var(--text);
+}
+
+.btn-block {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+}
+
+.actions-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.status {
+  margin: 0;
+  min-height: 1.4em;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.banner {
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 14px auto 0;
+  max-width: 720px;
+  font-size: 13px;
+}
+
+.inline-banner {
+  margin: 10px 0 0;
+  max-width: none;
+}
+
+.banner-warn {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.banner-error {
+  background: var(--error-bg);
+  color: var(--error-text);
+}

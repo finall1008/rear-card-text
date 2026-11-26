@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>大字看板 · 模块设置</title>
+  <script src="bridge-shim.js"></script>
+  <script src="renderer.js" defer></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="bridge-notice" class="banner banner-warn" role="alert" hidden>
+    请在背屏卡片桥 App 内打开本设置页，当前仅可本地预览排版效果。
+  </div>
+
+  <main class="page">
+    <header class="page-head">
+      <h1>大字看板</h1>
+      <p class="page-sub">输入文案并选择字体颜色，背屏将以纯黑底 + 最大号粗体自适应换行显示。</p>
+    </header>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>背屏实时预览</h2>
+        <span id="preview-meta" class="badge">默认占位预览</span>
+      </div>
+      <div class="device-frame">
+        <canvas id="preview" width="912" height="596"></canvas>
+        <div class="lens lens-top" aria-hidden="true"></div>
+        <div class="lens lens-bottom" aria-hidden="true"></div>
+      </div>
+      <p class="muted">已避让左侧双摄区域与右侧圆角，保证文字完整可见。</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>显示文案</h2>
+        <button id="clear-btn" type="button" class="btn btn-ghost">清空</button>
+      </div>
+      <textarea id="text-input" rows="4" placeholder="输入要在背屏显示的文案，支持手动换行…"></textarea>
+      <div class="row-between">
+        <span class="muted">留空时背屏显示引导提示</span>
+        <span id="char-count" class="muted">0 字</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>字体颜色</h2>
+        <span id="color-label" class="mono-tag">#ffffff</span>
+      </div>
+      <div id="swatches" class="swatches" role="radiogroup" aria-label="预设字体颜色"></div>
+      <div class="custom-color-row">
+        <label class="custom-label" for="color-picker">自定义颜色</label>
+        <div class="custom-inputs">
+          <input id="color-picker" type="color" value="#ffffff" aria-label="选择自定义颜色">
+          <input id="color-hex" type="text" value="#ffffff" maxlength="7" spellcheck="false" autocomplete="off" aria-label="十六进制颜色值">
+        </div>
+      </div>
+      <p id="contrast-warn" class="banner banner-warn inline-banner" hidden>
+        当前颜色较暗，在纯黑背屏上可能不易看清。
+      </p>
+    </section>
+
+    <section class="actions-bar">
+      <button id="save-btn" type="button" class="btn btn-primary btn-block">保存并应用到背屏</button>
+      <p id="status" class="status" role="status"></p>
+      <div id="error-banner" class="banner banner-error inline-banner" role="alert" hidden></div>
+    </section>
+  </main>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
