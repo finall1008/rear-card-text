@@ -2,6 +2,7 @@
   "name": "rear-card-text",
   "version": "1.0.0",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "description": "Xiaomi rear-screen bold large-text billboard module for RearCardBridge",
   "type": "module",
   "engines": {
